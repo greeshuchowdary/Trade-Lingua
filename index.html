@@ -1,0 +1,2562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TradeLingua - Gamified Financial Learning App">
+    <meta name="theme-color" content="#20b2aa">
+    <title>TradeLingua - Master Financial Markets</title>
+    <style>
+        :root {
+            --primary: #1a73e8;
+            --primary-dark: #1557b0;
+            --primary-light: #4285f4;
+            --secondary: #34a853;
+            --accent: #ea4335;
+            --warning: #fbbc04;
+            --success: #34a853;
+            --xp-color: #9334e9;
+            --streak-color: #ff6b35;
+            --bg-gradient: linear-gradient(135deg, #1a73e8 0%, #9334e9 100%);
+            --card-bg: #ffffff;
+            --text-dark: #202124;
+            --text-light: #5f6368;
+            --shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 6px rgba(0,0,0,0.1), 0 2px 4px rgba(0,0,0,0.06);
+            --shadow-lg: 0 10px 25px rgba(0,0,0,0.15), 0 5px 10px rgba(0,0,0,0.1);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --radius-lg: 16px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --body-bg: #f8f9fa;
+            --border-color: #e0e0e0;
+            --input-bg: #ffffff;
+            --input-border: #e0e0e0;
+        }
+
+        /* Dark Mode Variables */
+        body.dark-mode {
+            --card-bg: #2d2d2d;
+            --bg-gradient: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            --text-dark: #e8eaed;
+            --text-light: #9aa0a6;
+            --shadow: 0 1px 3px rgba(0,0,0,0.3);
+            --shadow-md: 0 4px 6px rgba(0,0,0,0.4);
+            --shadow-lg: 0 10px 25px rgba(0,0,0,0.5);
+            --body-bg: #1a1a1a;
+            --border-color: #3c4043;
+            --input-bg: #3c4043;
+            --input-border: #5f6368;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Helvetica Neue', sans-serif;
+            background: var(--body-bg);
+            color: var(--text-dark);
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Welcome Screen */
+        .welcome-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+            background: linear-gradient(135deg, #1a73e8 0%, #9334e9 100%);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-screen::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveBackground 20s linear infinite;
+        }
+
+        @keyframes moveBackground {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .welcome-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-logo {
+            font-size: 80px;
+            animation: float 3s ease-in-out infinite;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.2));
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .welcome-title {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .welcome-subtitle {
+            font-size: 18px;
+            opacity: 0.95;
+            margin-bottom: 50px;
+            max-width: 400px;
+            line-height: 1.6;
+        }
+
+        .welcome-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            width: 100%;
+            max-width: 360px;
+        }
+
+        .btn {
+            padding: 16px 32px;
+            border: none;
+            border-radius: var(--radius);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:active::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        .btn-outline {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.4);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255,255,255,0.2);
+            border-color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: white;
+            box-shadow: 0 2px 8px rgba(52,168,83,0.3);
+        }
+
+        .btn-secondary:hover {
+            background: #2d8f47;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(52,168,83,0.4);
+        }
+
+        .btn-text {
+            background: none;
+            color: var(--primary);
+            padding: 8px 16px;
+        }
+
+        .btn-text:hover {
+            background: rgba(26,115,232,0.08);
+        }
+
+        /* Auth Screens */
+        .auth-screen {
+            display: none;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a73e8 0%, #9334e9 100%);
+            padding: 20px;
+        }
+
+        .auth-screen.active {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .auth-container {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 40px 30px;
+            max-width: 420px;
+            width: 100%;
+            box-shadow: var(--shadow-lg);
+            animation: slideUp 0.4s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .auth-logo {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .auth-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .auth-subtitle {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--input-border);
+            border-radius: var(--radius-sm);
+            font-size: 15px;
+            transition: var(--transition);
+            box-sizing: border-box;
+            background: var(--input-bg);
+            color: var(--text-dark);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26,115,232,0.1);
+        }
+
+        .form-input.error {
+            border-color: var(--accent);
+        }
+
+        .error-message {
+            color: var(--accent);
+            font-size: 13px;
+            margin-top: 6px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        .auth-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .auth-link:hover {
+            text-decoration: underline;
+        }
+
+        .auth-divider {
+            display: flex;
+            align-items: center;
+            margin: 24px 0;
+            color: var(--text-light);
+            font-size: 13px;
+        }
+
+        .auth-divider::before,
+        .auth-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #e0e0e0;
+        }
+
+        .auth-divider::before {
+            margin-right: 12px;
+        }
+
+        .auth-divider::after {
+            margin-left: 12px;
+        }
+
+        .guest-mode {
+            text-align: center;
+            margin-top: 16px;
+        }
+
+        .alert {
+            padding: 12px 16px;
+            border-radius: var(--radius-sm);
+            margin-bottom: 20px;
+            font-size: 14px;
+            display: none;
+        }
+
+        .alert.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        /* Main App Container */
+        .app-container {
+            display: none;
+            flex-direction: column;
+            height: 100vh;
+            background: var(--body-bg);
+        }
+
+        .app-container.active {
+            display: flex;
+        }
+
+        /* Header */
+        .app-header {
+            background: var(--card-bg);
+            padding: 16px 20px;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-logo {
+            font-size: 28px;
+        }
+
+        .header-title {
+            font-size: 22px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--xp-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .user-greeting {
+            font-size: 13px;
+            color: var(--text-light);
+            margin-top: 2px;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .icon-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            overflow-y: auto;
+            padding-bottom: 80px;
+        }
+
+        .screen {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Dashboard */
+        .dashboard {
+            padding: 24px 20px;
+        }
+
+        .welcome-banner {
+            background: linear-gradient(135deg, var(--primary), var(--xp-color));
+            color: white;
+            padding: 24px;
+            border-radius: var(--radius-lg);
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .welcome-banner h2 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .welcome-banner p {
+            opacity: 0.95;
+            font-size: 15px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 24px 20px;
+            box-shadow: var(--shadow-md);
+            text-align: center;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+        }
+
+        .stat-icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-top: 5px;
+        }
+
+        .progress-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .progress-title {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .progress-bar-container {
+            background: #e9ecef;
+            border-radius: 10px;
+            height: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, var(--primary), var(--xp-color));
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        .learning-paths {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .path-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .path-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .path-icon {
+            font-size: 40px;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+        }
+
+        .path-info {
+            flex: 1;
+        }
+
+        .path-name {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .path-meta {
+            display: flex;
+            gap: 10px;
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+        .path-progress {
+            width: 60px;
+            height: 60px;
+            position: relative;
+        }
+
+        .circular-progress {
+            transform: rotate(-90deg);
+        }
+
+        .circular-progress circle {
+            fill: none;
+            stroke-width: 4;
+        }
+
+        .circular-bg {
+            stroke: #e9ecef;
+        }
+
+        .circular-fill {
+            stroke: var(--primary);
+            stroke-linecap: round;
+            transition: stroke-dashoffset 0.5s ease;
+        }
+
+        .progress-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* Lessons Screen */
+        .lessons-screen {
+            padding: 20px;
+        }
+
+        .back-button {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+
+        .lesson-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: var(--shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .lesson-card:hover {
+            transform: translateX(5px);
+        }
+
+        .lesson-card.locked {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .lesson-info h3 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .lesson-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        .lesson-status {
+            font-size: 24px;
+        }
+
+        /* Quiz Screen */
+        .quiz-container {
+            padding: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .quiz-header {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .question-counter {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 15px;
+        }
+
+        .question-text {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            background: var(--card-bg);
+            border: 2px solid #e9ecef;
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 16px;
+        }
+
+        .option:hover {
+            border-color: var(--primary);
+            background: #f0f9ff;
+        }
+
+        .option.selected {
+            border-color: var(--primary);
+            background: #e0f2f1;
+        }
+
+        .option.correct {
+            border-color: var(--success);
+            background: #d4f4dd;
+        }
+
+        .option.incorrect {
+            border-color: var(--secondary);
+            background: #ffe0e0;
+        }
+
+        .quiz-explanation {
+            background: #e3f2fd;
+            border-radius: var(--radius-sm);
+            padding: 15px;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .quiz-result {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .result-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+
+        .result-score {
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        /* Portfolio */
+        .portfolio-screen {
+            padding: 20px;
+        }
+
+        .portfolio-summary {
+            background: linear-gradient(135deg, var(--primary), var(--xp-color));
+            color: white;
+            border-radius: var(--radius);
+            padding: 30px 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .portfolio-value {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+
+        .portfolio-amount {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .portfolio-change {
+            font-size: 18px;
+        }
+
+        .holdings-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .holding-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            box-shadow: var(--shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .holding-info h4 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .holding-shares {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+        .holding-value {
+            text-align: right;
+        }
+
+        .holding-price {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .holding-change {
+            font-size: 14px;
+        }
+
+        .positive {
+            color: var(--success);
+        }
+
+        .negative {
+            color: var(--secondary);
+        }
+
+        /* Leaderboard */
+        .leaderboard-screen {
+            padding: 20px;
+        }
+
+        .leaderboard-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .leaderboard-item {
+            background: var(--card-bg);
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .leaderboard-item.current-user {
+            background: linear-gradient(135deg, #fff5e6, #ffe0b2);
+            border: 2px solid var(--warning);
+        }
+
+        .rank-badge {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .rank-badge.top3 {
+            background: linear-gradient(135deg, #ffd700, #ffa500);
+        }
+
+        .leaderboard-avatar {
+            font-size: 32px;
+        }
+
+        .leaderboard-info {
+            flex: 1;
+        }
+
+        .leaderboard-name {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 3px;
+        }
+
+        .leaderboard-level {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+        .leaderboard-xp {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--xp-color);
+        }
+
+        /* Profile */
+        .profile-screen {
+            padding: 20px;
+        }
+
+        .profile-header {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 30px 20px;
+            margin-bottom: 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--xp-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            margin: 0 auto 15px;
+        }
+
+        .profile-name {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .profile-email {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .profile-stat {
+            background: var(--card-bg);
+            border-radius: var(--radius-sm);
+            padding: 15px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .badges-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .badge-item {
+            background: var(--card-bg);
+            border-radius: var(--radius-sm);
+            padding: 20px 10px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .badge-item.locked {
+            opacity: 0.5;
+        }
+
+        .badge-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .badge-name {
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* AI Tutor */
+        .chat-screen {
+            display: flex;
+            flex-direction: column;
+            height: calc(100vh - 140px);
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 12px 16px;
+            border-radius: var(--radius-sm);
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.user {
+            background: var(--primary);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+
+        .message.ai {
+            background: var(--card-bg);
+            color: var(--text-dark);
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+            box-shadow: var(--shadow);
+        }
+
+        .chat-input-container {
+            padding: 15px 20px;
+            background: var(--card-bg);
+            border-top: 1px solid #e9ecef;
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 2px solid var(--input-border);
+            border-radius: 25px;
+            font-size: 16px;
+            outline: none;
+            background: var(--input-bg);
+            color: var(--text-dark);
+        }
+
+        .chat-input:focus {
+            border-color: var(--primary);
+        }
+
+        .send-btn {
+            width: 44px;
+            height: 44px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--card-bg);
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            z-index: 1000;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            padding: 5px 15px;
+            border: none;
+            background: none;
+            color: var(--text-light);
+            transition: all 0.3s ease;
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+        }
+
+        .nav-icon {
+            font-size: 24px;
+        }
+
+        .nav-label {
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* Section Header */
+        .section-header {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: var(--radius);
+            padding: 30px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            animation: scaleIn 0.3s ease;
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0.9);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .welcome-title {
+                font-size: 28px;
+            }
+
+            .badges-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Animations */
+        @keyframes confetti {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: var(--primary);
+            animation: confetti 3s linear;
+            pointer-events: none;
+        }
+
+        /* Settings List */
+        .settings-list {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .settings-item {
+            padding: 16px 20px;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .settings-item:last-child {
+            border-bottom: none;
+        }
+
+        .settings-item:hover {
+            background: #f8f9fa;
+        }
+
+        .toggle-switch {
+            width: 50px;
+            height: 26px;
+            background: #ccc;
+            border-radius: 13px;
+            position: relative;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .toggle-switch.active {
+            background: var(--primary);
+        }
+
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            background: white;
+            border-radius: 50%;
+            top: 2px;
+            left: 2px;
+            transition: transform 0.3s;
+        }
+
+        .toggle-switch.active::after {
+            transform: translateX(24px);
+        }
+
+        /* Guest Mode Badge */
+        .guest-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            color: #78350f;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            box-shadow: 0 2px 8px rgba(251, 191, 36, 0.3);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Signup Prompt Banner */
+        .signup-prompt {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+            padding: 16px 20px;
+            margin: 20px;
+            border-radius: var(--radius);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow-md);
+            animation: slideDown 0.4s ease;
+        }
+
+        .signup-prompt-text {
+            flex: 1;
+        }
+
+        .signup-prompt-text h3 {
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .signup-prompt-text p {
+            font-size: 13px;
+            opacity: 0.95;
+            margin: 0;
+        }
+
+        .signup-prompt .btn {
+            padding: 10px 20px;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+
+        /* Achievement Prompt */
+        .achievement-prompt {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            z-index: 1500;
+            max-width: 90%;
+            width: 400px;
+            text-align: center;
+            animation: slideUp 0.4s ease;
+        }
+
+        .dark-mode .option:hover {
+            background: rgba(26, 115, 232, 0.15);
+        }
+
+        .dark-mode .settings-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+<body>
+    <!-- Welcome Screen -->
+    <div class="welcome-screen" id="welcomeScreen">
+        <div class="welcome-content">
+            <div class="welcome-logo">📈</div>
+            <h1 class="welcome-title">TradeLingua</h1>
+            <p class="welcome-subtitle">Master Financial Markets Through Gamified Learning. Start your journey to financial literacy today!</p>
+            <div class="welcome-buttons">
+                <button class="btn btn-primary" onclick="showSignup()">🚀 Create Account</button>
+                <button class="btn btn-outline" onclick="showLogin()">👤 Sign In</button>
+                <button class="btn btn-text" onclick="continueAsGuest()" style="color: white; margin-top: 8px;">Continue as Guest →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Screen -->
+    <div class="auth-screen" id="loginScreen">
+        <div class="auth-container">
+            <div class="auth-header">
+                <div class="auth-logo">📈</div>
+                <h2 class="auth-title">Welcome Back!</h2>
+                <p class="auth-subtitle">Sign in to continue your learning journey</p>
+            </div>
+
+            <div id="loginAlert" class="alert"></div>
+
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-input" id="loginEmail" placeholder="Enter your email" required>
+                    <div class="error-message" id="loginEmailError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-input" id="loginPassword" placeholder="Enter your password" required>
+                    <div class="error-message" id="loginPasswordError"></div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 8px;">Sign In</button>
+            </form>
+
+            <div class="auth-divider">OR</div>
+
+            <div class="guest-mode">
+                <button class="btn btn-outline" onclick="continueAsGuest()" style="width: 100%; color: var(--text-dark); border-color: #e0e0e0; background: #f8f9fa;">Continue as Guest</button>
+            </div>
+
+            <div class="auth-footer">
+                Don't have an account? <a class="auth-link" onclick="showSignup()">Sign Up</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Screen -->
+    <div class="auth-screen" id="signupScreen">
+        <div class="auth-container">
+            <div class="auth-header">
+                <div class="auth-logo">🚀</div>
+                <h2 class="auth-title">Create Account</h2>
+                <p class="auth-subtitle">Start your financial learning journey</p>
+            </div>
+
+            <div id="signupAlert" class="alert"></div>
+
+            <form onsubmit="handleSignup(event)">
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-input" id="signupName" placeholder="Enter your full name" required>
+                    <div class="error-message" id="signupNameError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-input" id="signupEmail" placeholder="Enter your email" required>
+                    <div class="error-message" id="signupEmailError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-input" id="signupPassword" placeholder="Create a password (min 6 characters)" required minlength="6">
+                    <div class="error-message" id="signupPasswordError"></div>
+                </div>
+
+                <button type="submit" class="btn btn-secondary" style="width: 100%; margin-top: 8px;">Create Account</button>
+            </form>
+
+            <div class="auth-footer">
+                Already have an account? <a class="auth-link" onclick="showLogin()">Sign In</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div class="app-container" id="appContainer">
+        <!-- Header -->
+        <div class="app-header">
+            <div class="header-left">
+                <div class="header-logo">📈</div>
+                <div>
+                    <div class="header-title">TradeLingua</div>
+                    <div class="user-greeting" id="headerGreeting">Welcome back!</div>
+                </div>
+                <div class="guest-badge" id="guestBadge" style="display: none;">
+                    🎮 Guest Mode
+                </div>
+            </div>
+            <div class="header-icons">
+                <button class="icon-btn" onclick="showAITutor()">💬</button>
+                <button class="icon-btn" onclick="showNotifications()">🔔</button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Dashboard Screen -->
+            <div class="screen active" id="dashboardScreen">
+                <div class="dashboard">
+                    <div id="signupPromptBanner" style="display: none;"></div>
+                    <div class="welcome-banner">
+                        <h2 id="dashboardWelcome">Welcome back!</h2>
+                        <p id="dashboardSubtitle">Continue your learning journey</p>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">🔥</div>
+                            <div class="stat-value" id="streakValue">7</div>
+                            <div class="stat-label">Day Streak</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">⭐</div>
+                            <div class="stat-value" id="xpValue">1250</div>
+                            <div class="stat-label">XP Points</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">📚</div>
+                            <div class="stat-value" id="lessonsValue">32</div>
+                            <div class="stat-label">Lessons</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🏆</div>
+                            <div class="stat-value" id="badgesValue">12</div>
+                            <div class="stat-label">Badges</div>
+                        </div>
+                    </div>
+
+                    <div class="progress-card">
+                        <div class="progress-header">
+                            <div>
+                                <div class="progress-title">Level 5</div>
+                                <div class="stat-label">250 XP to Level 6</div>
+                            </div>
+                            <div class="stat-value">83%</div>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" style="width: 83%"></div>
+                        </div>
+                    </div>
+
+                    <h2 class="section-header">Learning Paths</h2>
+                    <div class="learning-paths" id="learningPaths"></div>
+                </div>
+            </div>
+
+            <!-- Lessons Screen -->
+            <div class="screen" id="lessonsScreen">
+                <div class="lessons-screen">
+                    <button class="back-button" onclick="showScreen('dashboardScreen')">← Back</button>
+                    <h2 class="section-header" id="lessonsTitle">Stock Market Basics</h2>
+                    <div id="lessonsList"></div>
+                </div>
+            </div>
+
+            <!-- Quiz Screen -->
+            <div class="screen" id="quizScreen">
+                <div class="quiz-container">
+                    <button class="back-button" onclick="showScreen('dashboardScreen')">← Back</button>
+                    <div class="quiz-header">
+                        <div class="question-counter" id="questionCounter">Question 1 of 3</div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="quizProgress" style="width: 33%"></div>
+                        </div>
+                    </div>
+                    <div id="quizContent"></div>
+                </div>
+            </div>
+
+            <!-- Portfolio Screen -->
+            <div class="screen" id="portfolioScreen">
+                <div class="portfolio-screen">
+                    <div class="portfolio-summary">
+                        <div class="portfolio-value">Total Portfolio Value</div>
+                        <div class="portfolio-amount">₹1,05,250</div>
+                        <div class="portfolio-change positive">+₹5,250 (5.2%) ↑</div>
+                    </div>
+                    <h2 class="section-header">Your Holdings</h2>
+                    <div class="holdings-list" id="holdingsList"></div>
+                </div>
+            </div>
+
+            <!-- Leaderboard Screen -->
+            <div class="screen" id="leaderboardScreen">
+                <div class="leaderboard-screen">
+                    <h2 class="section-header">Global Leaderboard</h2>
+                    <div class="leaderboard-list" id="leaderboardList"></div>
+                </div>
+            </div>
+
+            <!-- Profile Screen -->
+            <div class="screen" id="profileScreen">
+                <div class="profile-screen">
+                    <div class="profile-header">
+                        <div class="profile-avatar">😊</div>
+                        <div class="profile-name" id="profileName">Greeshmanth Potluri</div>
+                        <div class="profile-email" id="profileEmail">greeshmanthpotluri@gmail.com</div>
+                    </div>
+
+                    <div class="profile-stats">
+                        <div class="profile-stat">
+                            <div class="stat-value">5</div>
+                            <div class="stat-label">Level</div>
+                        </div>
+                        <div class="profile-stat">
+                            <div class="stat-value">7</div>
+                            <div class="stat-label">Streak</div>
+                        </div>
+                        <div class="profile-stat">
+                            <div class="stat-value">47</div>
+                            <div class="stat-label">Rank</div>
+                        </div>
+                    </div>
+
+                    <h2 class="section-header">Achievements</h2>
+                    <div class="badges-grid" id="badgesGrid"></div>
+
+                    <h2 class="section-header" style="margin-top: 30px;">Settings</h2>
+                    <div class="settings-list">
+                        <div class="settings-item">
+                            <span>🔔 Notifications</span>
+                            <div class="toggle-switch active" onclick="toggleSetting(this)"></div>
+                        </div>
+                        <div class="settings-item">
+                            <span id="darkModeLabel">🌙 Dark Mode</span>
+                            <div class="toggle-switch" id="darkModeToggle" onclick="toggleDarkMode()"></div>
+                        </div>
+                        <div class="settings-item">
+                            <span>🌐 Language</span>
+                            <span>English</span>
+                        </div>
+                        <div class="settings-item" onclick="logout()">
+                            <span>🚪 Logout</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Tutor Screen -->
+            <div class="screen" id="chatScreen">
+                <div class="chat-screen">
+                    <button class="back-button" style="margin: 15px 20px 0;" onclick="showScreen('dashboardScreen')">← Back</button>
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message ai">Hi! I'm your AI financial tutor. Ask me anything about investing, stocks, or trading! 📈</div>
+                    </div>
+                    <div class="chat-input-container">
+                        <input type="text" class="chat-input" id="chatInput" placeholder="Ask me anything..." onkeypress="handleChatEnter(event)">
+                        <button class="send-btn" onclick="sendMessage()">➤</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav">
+            <button class="nav-item active" onclick="navigateTo('dashboardScreen', this)">
+                <div class="nav-icon">🏠</div>
+                <div class="nav-label">Home</div>
+            </button>
+            <button class="nav-item" onclick="showLearning(this)">
+                <div class="nav-icon">📚</div>
+                <div class="nav-label">Learn</div>
+            </button>
+            <button class="nav-item" onclick="navigateTo('portfolioScreen', this)">
+                <div class="nav-icon">💰</div>
+                <div class="nav-label">Portfolio</div>
+            </button>
+            <button class="nav-item" onclick="navigateTo('leaderboardScreen', this)">
+                <div class="nav-icon">🏆</div>
+                <div class="nav-label">Rank</div>
+            </button>
+            <button class="nav-item" onclick="navigateTo('profileScreen', this)">
+                <div class="nav-icon">👤</div>
+                <div class="nav-label">Profile</div>
+            </button>
+        </div>
+    </div>
+
+    <!-- Achievement Modal -->
+    <div class="modal" id="achievementModal">
+        <div class="modal-content">
+            <div class="result-icon">🎉</div>
+            <h2>Achievement Unlocked!</h2>
+            <div id="achievementDetails"></div>
+            <button class="btn btn-primary" style="margin-top: 20px;" onclick="closeModal()">Awesome!</button>
+        </div>
+    </div>
+
+    <script>
+        // User Management System (In-Memory)
+        let userDatabase = {}; // Stores all registered users
+        let currentUser = null; // Currently logged in user
+        let isGuestMode = false;
+        let guestProgress = {
+            xp: 0,
+            lessonsCompleted: 0,
+            quizzesCompleted: 0,
+            streak: 0,
+            badges: 0
+        };
+        let darkModeEnabled = false;
+
+        // Load guest progress (from memory)
+        function loadGuestProgress() {
+            if (currentUser && currentUser.isGuest) {
+                currentUser.xp = guestProgress.xp;
+                currentUser.lessonsCompleted = guestProgress.lessonsCompleted;
+                currentUser.quizzesCompleted = guestProgress.quizzesCompleted;
+                currentUser.streak = guestProgress.streak;
+                currentUser.badges = guestProgress.badges;
+            }
+        }
+
+        // Save guest progress (to memory)
+        function saveGuestProgress() {
+            if (isGuestMode && currentUser) {
+                guestProgress.xp = currentUser.xp || 0;
+                guestProgress.lessonsCompleted = currentUser.lessonsCompleted || 0;
+                guestProgress.quizzesCompleted = currentUser.quizzesCompleted || 0;
+                guestProgress.streak = currentUser.streak || 0;
+                guestProgress.badges = currentUser.badges || 0;
+            }
+        }
+
+        // Transfer guest progress to new user account
+        function transferGuestProgress(newUserId) {
+            const guestData = {
+                xp: guestProgress.xp,
+                lessonsCompleted: guestProgress.lessonsCompleted,
+                quizzesCompleted: guestProgress.quizzesCompleted,
+                streak: guestProgress.streak,
+                badges: guestProgress.badges
+            };
+            
+            // Transfer to new user account
+            if (userDatabase[newUserId]) {
+                userDatabase[newUserId].xp = guestData.xp;
+                userDatabase[newUserId].lessonsCompleted = guestData.lessonsCompleted;
+                userDatabase[newUserId].quizzesCompleted = guestData.quizzesCompleted;
+                userDatabase[newUserId].streak = guestData.streak;
+                userDatabase[newUserId].badges = guestData.badges;
+            }
+            
+            // Clear guest data
+            guestProgress = {
+                xp: 0,
+                lessonsCompleted: 0,
+                quizzesCompleted: 0,
+                streak: 0,
+                badges: 0
+            };
+        }
+
+        // Initialize default users for demo
+        function initializeDefaultUsers() {
+            if (Object.keys(userDatabase).length === 0) {
+                // Add some demo users
+                userDatabase['demo@tradelingua.com'] = {
+                    email: 'demo@tradelingua.com',
+                    password: 'demo123',
+                    name: 'Demo User',
+                    xp: 1250,
+                    level: 5,
+                    streak: 7,
+                    badges: 12,
+                    lessonsCompleted: 32,
+                    quizzesCompleted: 18,
+                    createdAt: new Date().toISOString()
+                };
+            }
+        }
+
+        // Create new user
+        function createUser(name, email, password) {
+            if (userDatabase[email]) {
+                return { success: false, message: 'Email already registered' };
+            }
+
+            userDatabase[email] = {
+                email: email,
+                password: password,
+                name: name,
+                xp: 0,
+                level: 1,
+                streak: 0,
+                badges: 0,
+                lessonsCompleted: 0,
+                quizzesCompleted: 0,
+                createdAt: new Date().toISOString()
+            };
+
+            // Transfer guest progress if signing up from guest mode
+            if (isGuestMode) {
+                transferGuestProgress(email);
+            }
+
+            return { success: true, user: userDatabase[email] };
+        }
+
+        // Login user
+        function loginUser(email, password) {
+            const user = userDatabase[email];
+            if (!user) {
+                return { success: false, message: 'Email not found' };
+            }
+
+            if (user.password !== password) {
+                return { success: false, message: 'Incorrect password' };
+            }
+
+            currentUser = user;
+            isGuestMode = false;
+            return { success: true, user: user };
+        }
+
+        // Guest mode
+        function createGuestUser() {
+            const guestId = 'guest_' + Date.now();
+            currentUser = {
+                email: guestId + '@guest.com',
+                name: 'Guest User',
+                xp: 0,
+                level: 1,
+                streak: 0,
+                badges: 0,
+                lessonsCompleted: 0,
+                quizzesCompleted: 0,
+                isGuest: true
+            };
+            isGuestMode = true;
+            loadGuestProgress();
+            return currentUser;
+        }
+
+        // Get current user data
+        function getCurrentUserData() {
+            return currentUser || {};
+        }
+
+        // Update user stats
+        function updateUserStats(updates) {
+            if (currentUser) {
+                Object.assign(currentUser, updates);
+                if (isGuestMode) {
+                    saveGuestProgress();
+                } else {
+                    // Update in database
+                    if (currentUser.email && userDatabase[currentUser.email]) {
+                        Object.assign(userDatabase[currentUser.email], updates);
+                    }
+                }
+            }
+        }
+
+        // Auth handlers
+        function handleSignup(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('signupName').value.trim();
+            const email = document.getElementById('signupEmail').value.trim().toLowerCase();
+            const password = document.getElementById('signupPassword').value;
+
+            // Validation
+            if (name.length < 2) {
+                showAlert('signupAlert', 'Please enter a valid name', 'error');
+                return;
+            }
+
+            if (password.length < 6) {
+                showAlert('signupAlert', 'Password must be at least 6 characters', 'error');
+                return;
+            }
+
+            const wasGuestMode = isGuestMode;
+            const result = createUser(name, email, password);
+            
+            if (result.success) {
+                const message = wasGuestMode ? 
+                    'Account created! Your progress has been saved! 🎉' : 
+                    'Account created successfully! 🎉';
+                showAlert('signupAlert', message, 'success');
+                setTimeout(() => {
+                    currentUser = result.user;
+                    isGuestMode = false;
+                    startApp();
+                }, 1000);
+            } else {
+                showAlert('signupAlert', result.message, 'error');
+            }
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+            const password = document.getElementById('loginPassword').value;
+
+            const result = loginUser(email, password);
+            
+            if (result.success) {
+                showAlert('loginAlert', 'Login successful! Welcome back! 👋', 'success');
+                setTimeout(() => {
+                    startApp();
+                }, 800);
+            } else {
+                showAlert('loginAlert', result.message, 'error');
+            }
+        }
+
+        function continueAsGuest() {
+            createGuestUser();
+            startApp();
+        }
+
+        function showAlert(alertId, message, type) {
+            const alert = document.getElementById(alertId);
+            alert.textContent = message;
+            alert.className = `alert alert-${type} show`;
+            setTimeout(() => {
+                alert.classList.remove('show');
+            }, 5000);
+        }
+
+        // Screen navigation
+        function showLogin() {
+            document.getElementById('welcomeScreen').style.display = 'none';
+            document.getElementById('signupScreen').classList.remove('active');
+            document.getElementById('loginScreen').classList.add('active');
+        }
+
+        function showSignup() {
+            document.getElementById('welcomeScreen').style.display = 'none';
+            document.getElementById('loginScreen').classList.remove('active');
+            document.getElementById('signupScreen').classList.add('active');
+        }
+
+        const learningPaths = [
+            {
+                id: 1,
+                name: "Stock Market Basics",
+                icon: "📊",
+                progress: 50,
+                totalLessons: 10,
+                completedLessons: 5,
+                difficulty: "Beginner",
+                estimatedTime: "2 hours"
+            },
+            {
+                id: 2,
+                name: "Mutual Funds & SIPs",
+                icon: "💰",
+                progress: 38,
+                totalLessons: 8,
+                completedLessons: 3,
+                difficulty: "Beginner",
+                estimatedTime: "1.5 hours"
+            },
+            {
+                id: 3,
+                name: "Trading Concepts",
+                icon: "📈",
+                progress: 17,
+                totalLessons: 12,
+                completedLessons: 2,
+                difficulty: "Intermediate",
+                estimatedTime: "3 hours"
+            },
+            {
+                id: 4,
+                name: "Global Markets",
+                icon: "🌍",
+                progress: 0,
+                totalLessons: 6,
+                completedLessons: 0,
+                difficulty: "Advanced",
+                estimatedTime: "2 hours"
+            }
+        ];
+
+        const lessons = {
+            1: [
+                { title: "What is a Stock?", duration: "5 min", xp: 50, completed: true, locked: false },
+                { title: "Understanding Share Prices", duration: "7 min", xp: 75, completed: true, locked: false },
+                { title: "How Stock Markets Work", duration: "10 min", xp: 100, completed: false, locked: false },
+                { title: "Bull vs Bear Markets", duration: "8 min", xp: 85, completed: false, locked: false },
+                { title: "Market Indices Explained", duration: "12 min", xp: 120, completed: false, locked: true }
+            ]
+        };
+
+        const quizQuestions = [
+            {
+                question: "What does IPO stand for?",
+                options: [
+                    "Internal Profit Organization",
+                    "Initial Public Offering",
+                    "International Portfolio Office",
+                    "Investment Planning Operation"
+                ],
+                correct: 1,
+                explanation: "IPO stands for Initial Public Offering, when a private company offers shares to the public for the first time."
+            },
+            {
+                question: "What is a mutual fund?",
+                options: [
+                    "A single stock investment",
+                    "A pooled investment managed professionally",
+                    "A type of savings account",
+                    "A government bond"
+                ],
+                correct: 1,
+                explanation: "A mutual fund pools money from multiple investors to invest in a diversified portfolio of stocks, bonds, or other securities."
+            },
+            {
+                question: "What does SIP stand for?",
+                options: [
+                    "Systematic Investment Plan",
+                    "Stock Investment Portfolio",
+                    "Simple Interest Program",
+                    "Secure Investment Platform"
+                ],
+                correct: 0,
+                explanation: "SIP stands for Systematic Investment Plan, a method of investing fixed amounts regularly in mutual funds."
+            }
+        ];
+
+        const portfolio = {
+            holdings: [
+                { symbol: "RELIANCE", name: "Reliance Industries", shares: 10, currentPrice: 2850, value: 28500, change: 3.6 },
+                { symbol: "TCS", name: "Tata Consultancy Services", shares: 5, currentPrice: 3750, value: 18750, change: 2.7 },
+                { symbol: "HDFCBANK", name: "HDFC Bank", shares: 15, currentPrice: 1625, value: 24375, change: -1.5 },
+                { symbol: "INFY", name: "Infosys", shares: 8, currentPrice: 1510, value: 12080, change: 4.1 },
+                { symbol: "ITC", name: "ITC Limited", shares: 25, currentPrice: 442, value: 11050, change: 5.2 }
+            ]
+        };
+
+        const leaderboard = [
+            { rank: 1, name: "Rajesh Kumar", level: 15, xp: 8450, avatar: "👑" },
+            { rank: 2, name: "Priya Sharma", level: 14, xp: 7890, avatar: "🥈" },
+            { rank: 3, name: "Amit Patel", level: 12, xp: 6320, avatar: "🥉" },
+            { rank: 4, name: "Sneha Reddy", level: 11, xp: 5890, avatar: "🌟" },
+            { rank: 5, name: "Vikram Singh", level: 10, xp: 5420, avatar: "⚡" },
+            { rank: 47, name: "You", level: 5, xp: 1250, avatar: "😊", isCurrentUser: true }
+        ];
+
+        const badges = {
+            earned: [
+                { name: "First Lesson", icon: "🎯", description: "Complete your first lesson" },
+                { name: "7 Day Streak", icon: "🔥", description: "Maintain a 7-day learning streak" },
+                { name: "1000 XP", icon: "⭐", description: "Earn 1000 experience points" },
+                { name: "Bookworm", icon: "📚", description: "Complete 30 lessons" }
+            ],
+            locked: [
+                { name: "Quiz Master", icon: "🏆", description: "Score 100% on 10 quizzes" },
+                { name: "Portfolio Pro", icon: "💰", description: "Achieve 20% returns" },
+                { name: "Level 10", icon: "🚀", description: "Reach level 10" },
+                { name: "Champion", icon: "👑", description: "Reach top 10 on leaderboard" }
+            ]
+        };
+
+        // Quiz State
+        let currentQuestion = 0;
+        let quizScore = 0;
+        let selectedAnswer = null;
+
+        // Initialize App
+        function startApp() {
+            if (!currentUser) {
+                showLogin();
+                return;
+            }
+
+            // Hide all auth screens
+            document.getElementById('welcomeScreen').style.display = 'none';
+            document.getElementById('loginScreen').classList.remove('active');
+            document.getElementById('signupScreen').classList.remove('active');
+            
+            // Show app
+            document.getElementById('appContainer').classList.add('active');
+            
+            // Update UI with user data
+            updateUIWithUserData();
+            initializeDashboard();
+            
+            // Load dark mode preference
+            loadDarkMode();
+            
+            // Show guest badge if in guest mode
+            if (isGuestMode) {
+                document.getElementById('guestBadge').style.display = 'inline-flex';
+                checkGuestProgress();
+            } else {
+                document.getElementById('guestBadge').style.display = 'none';
+            }
+        }
+
+        function updateUIWithUserData() {
+            const user = getCurrentUserData();
+            
+            // Update header
+            const firstName = user.name.split(' ')[0];
+            document.getElementById('headerGreeting').textContent = isGuestMode ? 
+                `Hey, ${firstName}! (Guest Mode)` : 
+                `Hey, ${firstName}!`;
+            
+            // Update dashboard welcome
+            const hour = new Date().getHours();
+            let greeting = 'Good morning';
+            if (hour >= 12 && hour < 17) greeting = 'Good afternoon';
+            else if (hour >= 17) greeting = 'Good evening';
+            
+            document.getElementById('dashboardWelcome').textContent = `${greeting}, ${firstName}! 👋`;
+            document.getElementById('dashboardSubtitle').textContent = isGuestMode ? 
+                'Create an account to save your progress permanently' : 
+                'Continue your learning journey';
+            
+            // Update stats
+            document.getElementById('streakValue').textContent = user.streak || 0;
+            document.getElementById('xpValue').textContent = user.xp || 0;
+            document.getElementById('lessonsValue').textContent = user.lessonsCompleted || 0;
+            document.getElementById('badgesValue').textContent = user.badges || 0;
+            
+            // Update profile
+            document.getElementById('profileName').textContent = user.name;
+            document.getElementById('profileEmail').textContent = user.email;
+        }
+
+        function initializeDashboard() {
+            renderLearningPaths();
+            renderPortfolio();
+            renderLeaderboard();
+            renderBadges();
+        }
+
+        function renderLearningPaths() {
+            const container = document.getElementById('learningPaths');
+            container.innerHTML = learningPaths.map(path => {
+                const circumference = 2 * Math.PI * 28;
+                const offset = circumference - (path.progress / 100) * circumference;
+                return `
+                    <div class="path-card" onclick="showLessons(${path.id}, '${path.name}')">
+                        <div class="path-icon">${path.icon}</div>
+                        <div class="path-info">
+                            <div class="path-name">${path.name}</div>
+                            <div class="path-meta">
+                                <span>📖 ${path.completedLessons}/${path.totalLessons}</span>
+                                <span>⏱️ ${path.estimatedTime}</span>
+                                <span>🎯 ${path.difficulty}</span>
+                            </div>
+                        </div>
+                        <div class="path-progress">
+                            <svg class="circular-progress" width="60" height="60">
+                                <circle class="circular-bg" cx="30" cy="30" r="28"></circle>
+                                <circle class="circular-fill" cx="30" cy="30" r="28" 
+                                    stroke-dasharray="${circumference}" 
+                                    stroke-dashoffset="${offset}"></circle>
+                            </svg>
+                            <div class="progress-text">${path.progress}%</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function showLessons(pathId, pathName) {
+            document.getElementById('lessonsTitle').textContent = pathName;
+            const lessonsList = document.getElementById('lessonsList');
+            const pathLessons = lessons[pathId] || [];
+            
+            lessonsList.innerHTML = pathLessons.map((lesson, index) => `
+                <div class="lesson-card ${lesson.locked ? 'locked' : ''}" 
+                     onclick="${!lesson.locked ? `startLesson('${lesson.title}')` : ''}">
+                    <div class="lesson-info">
+                        <h3>${lesson.title}</h3>
+                        <div class="lesson-meta">
+                            <span>⏱️ ${lesson.duration}</span>
+                            <span>⭐ ${lesson.xp} XP</span>
+                        </div>
+                    </div>
+                    <div class="lesson-status">
+                        ${lesson.completed ? '✅' : lesson.locked ? '🔒' : '▶️'}
+                    </div>
+                </div>
+            `).join('');
+            
+            showScreen('lessonsScreen');
+        }
+
+        function startLesson(lessonTitle) {
+            // Update lesson completion
+            if (currentUser) {
+                currentUser.lessonsCompleted = (currentUser.lessonsCompleted || 0) + 1;
+                currentUser.xp = (currentUser.xp || 0) + 50;
+                updateUserStats({
+                    lessonsCompleted: currentUser.lessonsCompleted,
+                    xp: currentUser.xp
+                });
+                updateUIWithUserData();
+                checkGuestProgress();
+            }
+            showAchievementWithPrompt(`Completed: ${lessonTitle}`, "You earned 50 XP! 📚");
+        }
+
+        function showLearning(navItem) {
+            navigateTo('quizScreen', navItem);
+            startQuiz();
+        }
+
+        function startQuiz() {
+            currentQuestion = 0;
+            quizScore = 0;
+            selectedAnswer = null;
+            showQuestion();
+        }
+
+        function showQuestion() {
+            if (currentQuestion >= quizQuestions.length) {
+                showQuizResult();
+                return;
+            }
+
+            const question = quizQuestions[currentQuestion];
+            const progress = ((currentQuestion + 1) / quizQuestions.length) * 100;
+            
+            document.getElementById('questionCounter').textContent = 
+                `Question ${currentQuestion + 1} of ${quizQuestions.length}`;
+            document.getElementById('quizProgress').style.width = `${progress}%`;
+            
+            const quizContent = document.getElementById('quizContent');
+            quizContent.innerHTML = `
+                <div class="question-text">${question.question}</div>
+                <div class="options">
+                    ${question.options.map((option, index) => `
+                        <div class="option" onclick="selectAnswer(${index})">
+                            ${option}
+                        </div>
+                    `).join('')}
+                </div>
+                <div id="explanation" style="display: none;"></div>
+                <button class="btn btn-primary" style="width: 100%; margin-top: 20px; display: none;" 
+                        id="nextBtn" onclick="nextQuestion()">Next Question</button>
+            `;
+        }
+
+        function selectAnswer(index) {
+            if (selectedAnswer !== null) return;
+            
+            selectedAnswer = index;
+            const question = quizQuestions[currentQuestion];
+            const options = document.querySelectorAll('.option');
+            
+            options[index].classList.add('selected');
+            
+            setTimeout(() => {
+                options[question.correct].classList.add('correct');
+                if (index !== question.correct) {
+                    options[index].classList.add('incorrect');
+                } else {
+                    quizScore++;
+                }
+                
+                const explanation = document.getElementById('explanation');
+                explanation.innerHTML = `
+                    <div class="quiz-explanation">
+                        <strong>${index === question.correct ? '✅ Correct!' : '❌ Incorrect'}</strong><br>
+                        ${question.explanation}
+                    </div>
+                `;
+                explanation.style.display = 'block';
+                document.getElementById('nextBtn').style.display = 'block';
+            }, 500);
+        }
+
+        function nextQuestion() {
+            selectedAnswer = null;
+            currentQuestion++;
+            showQuestion();
+        }
+
+        function showQuizResult() {
+            const percentage = Math.round((quizScore / quizQuestions.length) * 100);
+            const xpEarned = quizScore * 50;
+            
+            // Update user stats
+            if (currentUser) {
+                currentUser.quizzesCompleted = (currentUser.quizzesCompleted || 0) + 1;
+                currentUser.xp = (currentUser.xp || 0) + xpEarned;
+                updateUserStats({
+                    quizzesCompleted: currentUser.quizzesCompleted,
+                    xp: currentUser.xp
+                });
+                updateUIWithUserData();
+                checkGuestProgress();
+            }
+            
+            document.getElementById('quizContent').innerHTML = `
+                <div class="quiz-result">
+                    <div class="result-icon">🎉</div>
+                    <div class="result-score">${quizScore}/${quizQuestions.length}</div>
+                    <h2>Quiz Complete!</h2>
+                    <p>You scored ${percentage}%</p>
+                    <p style="color: var(--xp-color); font-weight: 700; font-size: 20px; margin-top: 15px;">+${xpEarned} XP</p>
+                    <button class="btn btn-primary" style="margin-top: 30px;" onclick="navigateTo('dashboardScreen', null)">Back to Dashboard</button>
+                </div>
+            `;
+            
+            // Show achievement prompt for guests
+            if (isGuestMode) {
+                setTimeout(() => {
+                    showAchievementWithPrompt('Quiz Completed!', `You earned ${xpEarned} XP! 🏆`);
+                }, 1000);
+            }
+        }
+
+        function renderPortfolio() {
+            const container = document.getElementById('holdingsList');
+            container.innerHTML = portfolio.holdings.map(holding => `
+                <div class="holding-card">
+                    <div class="holding-info">
+                        <h4>${holding.symbol}</h4>
+                        <div class="holding-shares">${holding.shares} shares</div>
+                    </div>
+                    <div class="holding-value">
+                        <div class="holding-price">₹${holding.currentPrice}</div>
+                        <div class="holding-change ${holding.change > 0 ? 'positive' : 'negative'}">
+                            ${holding.change > 0 ? '+' : ''}${holding.change}%
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderLeaderboard() {
+            const container = document.getElementById('leaderboardList');
+            container.innerHTML = leaderboard.map(user => `
+                <div class="leaderboard-item ${user.isCurrentUser ? 'current-user' : ''}">
+                    <div class="rank-badge ${user.rank <= 3 ? 'top3' : ''}">${user.rank}</div>
+                    <div class="leaderboard-avatar">${user.avatar}</div>
+                    <div class="leaderboard-info">
+                        <div class="leaderboard-name">${user.name}</div>
+                        <div class="leaderboard-level">Level ${user.level}</div>
+                    </div>
+                    <div class="leaderboard-xp">${user.xp} XP</div>
+                </div>
+            `).join('');
+        }
+
+        function renderBadges() {
+            const container = document.getElementById('badgesGrid');
+            const allBadges = [...badges.earned, ...badges.locked];
+            container.innerHTML = allBadges.map((badge, index) => `
+                <div class="badge-item ${index >= badges.earned.length ? 'locked' : ''}">
+                    <div class="badge-icon">${badge.icon}</div>
+                    <div class="badge-name">${badge.name}</div>
+                </div>
+            `).join('');
+        }
+
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        function navigateTo(screenId, navItem) {
+            showScreen(screenId);
+            if (navItem) {
+                document.querySelectorAll('.nav-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                navItem.classList.add('active');
+            }
+        }
+
+        function showAITutor() {
+            showScreen('chatScreen');
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            if (!message) return;
+
+            const chatMessages = document.getElementById('chatMessages');
+            chatMessages.innerHTML += `<div class="message user">${message}</div>`;
+            input.value = '';
+
+            setTimeout(() => {
+                const responses = [
+                    "That's a great question! In stock markets, diversification helps reduce risk by spreading investments across different assets.",
+                    "IPO stands for Initial Public Offering - it's when a company first sells shares to the public!",
+                    "SIP (Systematic Investment Plan) is a great way to invest regularly in mutual funds. It helps average out market volatility.",
+                    "Bull markets are characterized by rising prices and investor confidence, while bear markets see declining prices.",
+                    "Market indices like NIFTY 50 and SENSEX track the performance of top companies to give an overall market snapshot."
+                ];
+                const response = responses[Math.floor(Math.random() * responses.length)];
+                chatMessages.innerHTML += `<div class="message ai">${response}</div>`;
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }, 1000);
+        }
+
+        function handleChatEnter(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        function showNotifications() {
+            showAchievementModal('Notifications', 'You have 3 new achievements! 🎉');
+        }
+
+        function showAchievementModal(title, message) {
+            document.getElementById('achievementDetails').innerHTML = `
+                <h3>${title}</h3>
+                <p>${message}</p>
+            `;
+            document.getElementById('achievementModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('achievementModal').classList.remove('active');
+        }
+
+        function toggleSetting(element) {
+            element.classList.toggle('active');
+        }
+
+        // Dark Mode Functions
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            darkModeEnabled = isDark;
+            
+            // Update toggle switch
+            const toggle = document.getElementById('darkModeToggle');
+            if (toggle) {
+                if (isDark) {
+                    toggle.classList.add('active');
+                } else {
+                    toggle.classList.remove('active');
+                }
+            }
+            
+            // Update icon/label
+            const label = document.getElementById('darkModeLabel');
+            if (label) {
+                label.textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
+            }
+        }
+
+        // Load dark mode preference (from memory)
+        function loadDarkMode() {
+            if (darkModeEnabled) {
+                document.body.classList.add('dark-mode');
+                const toggle = document.getElementById('darkModeToggle');
+                if (toggle) {
+                    toggle.classList.add('active');
+                }
+                const label = document.getElementById('darkModeLabel');
+                if (label) {
+                    label.textContent = '☀️ Light Mode';
+                }
+            }
+        }
+
+        // Show signup prompt for guests
+        function showSignupPrompt() {
+            if (!isGuestMode) return;
+            
+            const banner = document.getElementById('signupPromptBanner');
+            banner.innerHTML = `
+                <div class="signup-prompt">
+                    <div class="signup-prompt-text">
+                        <h3>💾 Save Your Progress!</h3>
+                        <p>Create an account to save your achievements and continue learning anywhere</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="promptGuestToSignup()" style="background: white; color: #d97706;">Sign Up</button>
+                </div>
+            `;
+            banner.style.display = 'block';
+        }
+
+        // Check if guest should see signup prompt
+        function checkGuestProgress() {
+            if (isGuestMode && currentUser) {
+                const lessons = currentUser.lessonsCompleted || 0;
+                const quizzes = currentUser.quizzesCompleted || 0;
+                
+                // Show after 3 lessons or 2 quizzes
+                if (lessons >= 3 || quizzes >= 2) {
+                    showSignupPrompt();
+                }
+            }
+        }
+
+        // Prompt guest to signup
+        function promptGuestToSignup() {
+            if (confirm('Create an account to save your progress! All your achievements will be transferred. Continue?')) {
+                showSignup();
+            }
+        }
+
+        // Show achievement with signup prompt for guests
+        function showAchievementWithPrompt(title, message) {
+            showAchievementModal(title, message);
+            
+            // After showing achievement, check if guest should sign up
+            setTimeout(() => {
+                if (isGuestMode && currentUser) {
+                    const xp = currentUser.xp || 0;
+                    if (xp >= 100) {
+                        const prompt = document.createElement('div');
+                        prompt.className = 'achievement-prompt';
+                        prompt.innerHTML = `
+                            <h3>🎉 Great Progress!</h3>
+                            <p>Sign up now to save your ${xp} XP and all achievements!</p>
+                            <button class="btn btn-primary" onclick="promptGuestToSignup(); this.parentElement.remove();" style="margin-top: 15px;">Create Account</button>
+                            <button class="btn btn-text" onclick="this.parentElement.remove();" style="margin-top: 8px;">Maybe Later</button>
+                        `;
+                        document.body.appendChild(prompt);
+                        
+                        setTimeout(() => {
+                            if (prompt.parentElement) {
+                                prompt.remove();
+                            }
+                        }, 8000);
+                    }
+                }
+            }, 2000);
+        }
+
+        function logout() {
+            const message = isGuestMode ? 
+                'Your guest progress is saved locally. Sign up to save it permanently! Continue to logout?' : 
+                'Are you sure you want to logout?';
+            
+            if (confirm(message)) {
+                // Clear current session
+                currentUser = null;
+                isGuestMode = false;
+                
+                document.getElementById('appContainer').classList.remove('active');
+                document.getElementById('welcomeScreen').style.display = 'flex';
+                
+                // Reset forms
+                document.getElementById('loginEmail').value = '';
+                document.getElementById('loginPassword').value = '';
+                document.getElementById('signupName').value = '';
+                document.getElementById('signupEmail').value = '';
+                document.getElementById('signupPassword').value = '';
+            }
+        }
+
+        // Initialize on load
+        window.addEventListener('DOMContentLoaded', () => {
+            initializeDefaultUsers();
+            loadDarkMode();
+        });
+    </script>
+</body>
+</html>
